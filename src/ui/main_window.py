@@ -89,12 +89,7 @@ class MainWindow(QMainWindow):
             QApplication.quit()
 
     def __show_about(self) -> None:
-        from app import App
-
         AboutDialog(
-            app_name=App.APP_NAME,
-            app_version=App.APP_VERSION,
-            app_icon=App.get().windowIcon(),
             app_license="GNU General Public License v3.0",
             licenses=LICENSES,
             parent=self,

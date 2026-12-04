@@ -5,7 +5,7 @@ Copyright (c) Cutleast
 import logging
 from pathlib import Path
 
-from cutleast_core_lib.core.archive.archive import Archive
+from cutleast_core_lib.core.filesystem.archive import Archive
 from cutleast_core_lib.core.utilities.exe_info import get_current_path
 from cutleast_core_lib.core.utilities.process_runner import run_process
 
@@ -163,7 +163,7 @@ class FFDecInterface:
 
         self.log.info("Extracting Java Runtime from jre.7z...")
 
-        archive: Archive = Archive.load_archive(self.jre_archive_path)
+        archive = Archive(self.jre_archive_path)
 
         if not archive.glob("*/bin/java.exe"):
             raise Exception("Archive does not contain a valid java.exe!")

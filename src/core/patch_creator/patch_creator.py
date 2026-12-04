@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Optional
 
+from cutleast_core_lib.core.config.manager import ConfigManager
 from sse_bsa import BSAArchive
 
 from core.cli_interface.ffdec import FFDecInterface
@@ -537,7 +538,7 @@ class PatchCreator:
         start_time: float = time.time()
 
         if self.config.debug_mode:
-            self.patch_creator_config.print_settings_to_log()
+            ConfigManager.for_config_class(PatchCreatorConfig).print_settings_to_log()
 
         # 0. Create temp folder and setup JRE
         temp_folder: Path = self.get_tmp_dir()
