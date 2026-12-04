@@ -133,6 +133,7 @@ class FFDecInterface:
             swf_file (Path): Path to SWF file.
             shape_ids (list[int]): List of shape ids to export.
             outpath (Path): Path to folder the shapes get exported to.
+            format (str): Export format of the shapes, for example `svg` or `png`.
         """
 
         self.log.info(f"Exporting {len(shape_ids)} shape(s) from '{swf_file}'...")

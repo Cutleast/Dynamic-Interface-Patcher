@@ -2,6 +2,8 @@
 Copyright (c) Cutleast
 """
 
+from typing import override
+
 from PySide6.QtGui import Qt
 from PySide6.QtWidgets import QLabel, QStatusBar
 
@@ -13,6 +15,7 @@ class StatusBar(QStatusBar):
 
     DOCS_URL: str = "https://github.com/Cutleast/Dynamic-Interface-Patcher/blob/main/DOCUMENTATION.md"
 
+    @override
     def __init__(self) -> None:
         super().__init__()
 

@@ -97,14 +97,40 @@ def mkdir(path: Path) -> None:
         raise FileExistsError(f"{str(path)!r} already exists!")
 
 
-def __makedirs(path, *args, **kwargs) -> None:  # pyright: ignore[reportMissingParameterType]
-    mkdir(Path(path))
+def __makedirs(
+    name: str | bytes | os.PathLike[str] | os.PathLike[bytes],
+    mode: int = 0o777,
+    exist_ok: bool = False,
+) -> None:
+    """
+    Replacement for `os.makedirs` that creates folders through `mkdir()`.
+
+    Args:
+        name (str | bytes | os.PathLike[str] | os.PathLike[bytes]):
+            Path of the folder to create.
+        mode (int, optional): Ignored; kept for the signature of `os.makedirs`.
+        exist_ok (bool, optional): Ignored; an existing folder is never an error.
+    """
+
+    mkdir(Path(os.fsdecode(name)))
 
 
 os.makedirs = __makedirs
 
 
-def __path_is_file(self: Path, *args, **kwargs) -> bool:  # pyright: ignore[reportMissingParameterType]
+def __path_is_file(self: Path, *args: object, **kwargs: object) -> bool:
+    """
+    Replacement for `Path.is_file` that checks the path through `is_file()`.
+
+    Args:
+        self (Path): The path to check.
+        *args (object): Ignored positional arguments of `Path.is_file`.
+        **kwargs (object): Ignored keyword arguments of `Path.is_file`.
+
+    Returns:
+        bool: Whether the path is an existing file.
+    """
+
     return is_file(self)
 
 

@@ -65,6 +65,15 @@ class MainWidget(QWidget):
         patcher: Patcher,
         patch_creator: PatchCreator,
     ) -> None:
+        """
+        Args:
+            logger (Logger): Application logger.
+            config (Config): General configuration.
+            patch_creator_config (PatchCreatorConfig): Patch creator configuration.
+            patcher (Patcher): The patcher.
+            patch_creator (PatchCreator): The patch creator.
+        """
+
         super().__init__()
 
         self.logger = logger

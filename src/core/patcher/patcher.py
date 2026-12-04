@@ -46,6 +46,11 @@ class Patcher:
     tmp_path: Optional[Path] = None
 
     def __init__(self, config: Config) -> None:
+        """
+        Args:
+            config (Config): General configuration.
+        """
+
         self.config = config
 
         self.ffdec_interface = FFDecInterface()
@@ -223,9 +228,7 @@ class Patcher:
                 if is_file(xml_file):
                     self.patch_xml_file(xml_file, patch_file.data)
                 else:
-                    self.log.error(
-                        f"Failed to patch '{xml_file}': File does not exist."
-                    )
+                    self.log.error(f"Failed to patch '{xml_file}': File does not exist.")
 
     def patch_xml_file(self, xml_file: Path, patch_data: list[PatchItem]) -> None:
         """
@@ -273,7 +276,7 @@ class Patcher:
 
             for element in elements:
                 for key, value in changes.items():
-                    element.attrib[key] = str(value)
+                    element.attrib[key] = value
 
         # unsplit frames again
         xml_root = unsplit_frames(xml_root)
@@ -395,6 +398,16 @@ class Patcher:
     def finish_patching(
         self, patch: Patch, temp_folder: Path, original_mod_path: Path
     ) -> None:
+        """
+        Writes the patched files to the output folder (the configured one or the
+        parent of the working folder).
+
+        Args:
+            patch (Patch): The applied patch.
+            temp_folder (Path): Folder with the patched files.
+            original_mod_path (Path): Path to the original mod.
+        """
+
         output_folder: Path
         if self.config.output_folder is not None:
             output_folder = self.config.output_folder
@@ -512,6 +525,10 @@ class Patcher:
         return duration
 
     def clean(self) -> None:
+        """
+        Removes the temporary folder, if any.
+        """
+
         if self.tmp_path is not None and is_dir(self.tmp_path):
             shutil.rmtree(self.tmp_path, ignore_errors=True)
             self.tmp_path = None

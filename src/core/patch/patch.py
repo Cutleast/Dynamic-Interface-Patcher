@@ -45,6 +45,11 @@ class Patch(BaseModel):
 
     @classmethod
     def get_logger(cls) -> logging.Logger:
+        """
+        Returns:
+            logging.Logger: Logger of the patch class.
+        """
+
         return logging.getLogger("Patch")
 
     @staticmethod

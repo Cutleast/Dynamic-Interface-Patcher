@@ -48,6 +48,12 @@ class PatcherWidget(BaseTab):
     __repack_checkbox: QCheckBox
 
     def __init__(self, config: Config, patcher: Patcher) -> None:
+        """
+        Args:
+            config (Config): General configuration.
+            patcher (Patcher): The patcher.
+        """
+
         super().__init__()
 
         self.config = config
@@ -186,6 +192,11 @@ class PatcherWidget(BaseTab):
         self._thread.start()
 
     def on_done(self) -> None:
+        """
+        Handles the end of the patching thread: reports the result and, in silent mode,
+        exits the application.
+        """
+
         # Check if thread was terminated externally
         if self._thread is None:
             self.status_signal.emit(StatusUpdate.Failed)

@@ -10,9 +10,7 @@ from xml.dom.minidom import Document, parseString
 XPATH_TAG_PATTERN: re.Pattern[str] = re.compile(r"([^\/\[\]]+)")
 """Regex pattern for extracting the tag from a single part of an XPath expression."""
 
-XPATH_ATTR_PATTERN: re.Pattern[str] = re.compile(
-    r"\[@([^=\[\]]+)='([^']+)']", re.DOTALL
-)
+XPATH_ATTR_PATTERN: re.Pattern[str] = re.compile(r"\[@([^=\[\]]+)='([^']+)']", re.DOTALL)
 """
 Regex pattern for extracting attribute-value pairs from a single part of an XPath
 expression.

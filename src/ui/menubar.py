@@ -3,6 +3,7 @@ Copyright (c) Cutleast
 """
 
 import webbrowser
+from typing import override
 
 from cutleast_core_lib.ui.utilities.icon_provider import IconProvider
 from cutleast_core_lib.ui.widgets.menu import Menu
@@ -33,6 +34,7 @@ class MenuBar(QMenuBar):
     GITHUB_URL: str = "https://github.com/Cutleast/Dynamic-Interface-Patcher"
     """URL to the GitHub repository."""
 
+    @override
     def __init__(self) -> None:
         super().__init__()
 

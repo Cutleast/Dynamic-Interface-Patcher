@@ -10,11 +10,10 @@ import pytest
 from core.patch.patch_file import PatchFile
 from core.patch.patch_item import PatchItem
 from core.patch.patch_type import PatchType
-from tests.base_test import BaseTest
-from tests.utils import Utils
+from utils import Utils
 
 
-class TestPatchFile(BaseTest):
+class TestPatchFile:
     """
     Tests `core.patch.patch_file.PatchFile`.
     """

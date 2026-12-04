@@ -19,6 +19,14 @@ class XDeltaInterface:
     bin_path: Path = get_current_path() / "res" / "xdelta" / "xdelta.exe"
 
     def patch_file(self, original_file_path: Path, xdelta_file_path: Path) -> None:
+        """
+        Applies an xdelta patch to a file. The patched file replaces the original.
+
+        Args:
+            original_file_path (Path): Path to the file to patch.
+            xdelta_file_path (Path): Path to the xdelta patch.
+        """
+
         self.log.info(f"Patching {original_file_path.name!r} with xdelta...")
 
         output_file_path: Path = original_file_path.with_suffix(".patched")

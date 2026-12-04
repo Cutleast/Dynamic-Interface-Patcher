@@ -71,9 +71,7 @@ class PatchCreatorWidget(BaseTab):
         self.__original_path_entry.setFileMode(QFileDialog.FileMode.Directory)
         flayout.addRow("Path to original mod:", self.__original_path_entry)
 
-        self.__patched_path_entry = BrowseLineEdit(
-            self.config.patch_path, self.cwd_path
-        )
+        self.__patched_path_entry = BrowseLineEdit(self.config.patch_path, self.cwd_path)
         self.__patched_path_entry.setFileMode(QFileDialog.FileMode.Directory)
         flayout.addRow("Path to patched mod:", self.__patched_path_entry)
 
@@ -84,15 +82,18 @@ class PatchCreatorWidget(BaseTab):
         flayout.addRow("Path to output folder:", self.__output_path_entry)
 
     def __on_change(self) -> None:
-        original_path: Optional[Path] = self.__original_path_entry.getPath(
-            absolute=True
-        )
+        original_path: Optional[Path] = self.__original_path_entry.getPath(absolute=True)
         patched_path: Optional[Path] = self.__patched_path_entry.getPath(absolute=True)
         output_path: Optional[Path] = self.__output_path_entry.getPath(absolute=True)
 
         self.config.output_folder = output_path
 
-        self.valid_signal.emit(original_path.is_dir() and patched_path.is_dir())
+        self.valid_signal.emit(
+            original_path is not None
+            and original_path.is_dir()
+            and patched_path is not None
+            and patched_path.is_dir()
+        )
 
     def __set_input_enabled(self, enabled: bool) -> None:
         self.__original_path_entry.setEnabled(enabled)

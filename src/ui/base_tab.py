@@ -3,7 +3,7 @@ Copyright (c) Cutleast
 """
 
 from abc import abstractmethod
-from typing import Optional
+from typing import Optional, override
 
 from cutleast_core_lib.core.utilities.thread import Thread
 from PySide6.QtCore import Signal
@@ -35,6 +35,7 @@ class BaseTab(QWidget):
 
     _thread: Optional[Thread[float]] = None
 
+    @override
     def __init__(self) -> None:
         super().__init__()
 

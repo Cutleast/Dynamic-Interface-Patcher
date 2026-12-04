@@ -43,9 +43,13 @@ class PatchCreator:
     xdelta_interface: XDeltaInterface
     tmp_path: Optional[Path] = None
 
-    def __init__(
-        self, config: Config, patch_creator_config: PatchCreatorConfig
-    ) -> None:
+    def __init__(self, config: Config, patch_creator_config: PatchCreatorConfig) -> None:
+        """
+        Args:
+            config (Config): General configuration.
+            patch_creator_config (PatchCreatorConfig): Patch creator configuration.
+        """
+
         self.config = config
         self.patch_creator_config = patch_creator_config
 
@@ -78,9 +82,7 @@ class PatchCreator:
                 )
             )
 
-        patch = Patch(
-            path=self.config.output_folder or self.cwd_path, files=patch_files
-        )
+        patch = Patch(path=self.config.output_folder or self.cwd_path, files=patch_files)
         self.log.info(f"Loaded patched mod with {len(patch.files)} SWF file(s).")
 
         return patch
@@ -467,9 +469,7 @@ class PatchCreator:
         for file in patch.files:
             patch_folder: Path = output_folder / "Patch"
             mkdir(patch_folder)
-            dest_file: Path = patch_folder / file.original_file_path.with_suffix(
-                ".json"
-            )
+            dest_file: Path = patch_folder / file.original_file_path.with_suffix(".json")
             mkdir(dest_file.parent)
             dest_file.write_text(
                 json.dumps(
@@ -572,9 +572,7 @@ class PatchCreator:
 
         # 9. Copy finished patch data to the configured output folder or
         # `<current directory>/Output`
-        final_output_folder: Path = (
-            self.config.output_folder or self.cwd_path / "Output"
-        )
+        final_output_folder: Path = self.config.output_folder or self.cwd_path / "Output"
         mkdir(final_output_folder)
         shutil.copytree(temp_output_folder, final_output_folder, dirs_exist_ok=True)
         self.log.debug(f"Copied '{temp_output_folder}' -> '{final_output_folder}'.")
@@ -585,6 +583,10 @@ class PatchCreator:
         return duration
 
     def clean(self) -> None:
+        """
+        Removes the temporary folder, if any.
+        """
+
         if self.tmp_path is not None and is_dir(self.tmp_path):
             shutil.rmtree(self.tmp_path, ignore_errors=True)
             self.tmp_path = None

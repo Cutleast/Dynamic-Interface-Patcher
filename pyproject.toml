@@ -14,8 +14,11 @@ dependencies = [
 [dependency-groups]
 dev = [
     "nuitka",
-    "pyright",
+    "pyfakefs",
+    "pyrefly",
     "pytest",
+    "pytest-cov",
+    "pytest-mock",
     "pytest-qt",
     "ruff",
 ]
@@ -28,57 +31,80 @@ members = [
 [tool.uv.sources]
 cutleast-core-lib = { workspace = true, editable = true }
 
+[tool.pyrefly]
+search-path = [
+    "src",
+    "tests",
+    "core-lib/src",
+]
+project-includes = [
+    "src/**/*.py",
+    "tests/**/*.py",
+]
+project-excludes = [
+    "**/__pycache__",
+    "**/*.old",
+    "src/resources_rc.py",
+    "**/node_modules",
+    "**/.*",
+    ".venv",
+]
+site-package-path = ["./stubs"]
+infer-with-first-use = false
+
+[tool.pyrefly.errors]
+bad-override = false
+deprecated = "warn"
+inconsistent-inheritance = "warn"
+implicit-any-lambda = "ignore"
+implicit-any-parameter = "error"
+implicit-any-type-argument = "ignore"
+incompatible-comparison = "info"
+missing-import = "error"
+missing-override-decorator = "warn"
+no-access = "warn"
+non-exhaustive-match = "ignore"
+redundant-cast = "info"
+redundant-condition = "info"
+unknown-argument-type = "ignore"
+unknown-attribute-type = "ignore"
+unknown-variable-type = "ignore"
+unnecessary-comparison = "info"
+untyped-class-decorator = "error"
+untyped-function-decorator = "error"
+untyped-import = "ignore"
+
+[tool.ruff]
+line-length = 89
+
+[tool.ruff.lint]
+extend-select = ["D"]
+ignore = [
+    "D105",  # Missing docstring in magic method
+    "D200",  # One-line docstring should fit on one line
+    "D202",  # No blank line before function
+    "D205",  # 1 blank line required between summary line and description
+    "D212",  # Multi-line docstring summary should start at the second line
+    "D415",  # First line should end with a period
+    "DTZ007",  # Naive datetime construction
+    "PLC0414",  # Import alias does not rename original package
+    "RUF012",  # Mutable default values on class-level
+    "UP040",  # type MyTypeAlias instead of MyTypeAlias: TypeAlias (still incompatible with Nuitka)
+    "UP045",  # T | None instead of Optional[T]
+    "UP046",  # New type-parameter syntax for generic classes (still incompatible with Nuitka, see https://github.com/Nuitka/Nuitka/issues/2930)
+    "UP047",  # New type-parameter syntax for generic functions (still incompatible with Nuitka, see https://github.com/Nuitka/Nuitka/issues/2930)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"resources_rc.py" = ["D100", "D103"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src", "tests"]
+addopts = "--ignore=core-lib -vv"
 log_cli = true
 log_cli_level = "DEBUG"
 log_cli_format = "[%(asctime)s.%(msecs)03d][%(levelname)s][%(name)s.%(funcName)s]: %(message)s"
-
-[tool.pyright]
-include = ["src", "tests"]
-typeCheckingMode = "standard"
-exclude = ["**/__pycache__"]
-stubPath = "./stubs"
-extraPaths = ["./src"]
-
-# Check here for a full list of options: https://github.com/microsoft/pyright/blob/main/docs/configuration.md#diagnostic-settings-defaults
-deprecateTypingAliases = false
-reportConstantRedefinition = true
-reportDeprecated = "warning"
-reportDuplicateImport = true
-reportIncompleteStub = "warning"
-reportIncompatibleMethodOverride = "warning"
-reportInconsistentConstructor = "warning"
-reportImplicitOverride = "warning"
-reportInvalidStubStatement = "warning"
-reportMatchNotExhaustive = false
-reportMissingImports = "error"
-reportMissingParameterType = "error"
-reportMissingTypeArgument = false
-reportMissingTypeStubs = false
-reportPrivateUsage = "warning"
-reportShadowedImports = "warning"
-reportTypeCommentUsage = "information"
-reportUnknownArgumentType = false
-reportUnknownLambdaType = false
-reportUnknownMemberType = false
-reportUnknownParameterType = false
-reportUnknownVariableType = false
-reportUnnecessaryCast = "information"
-reportUnnecessaryComparison = "information"
-reportUnnecessaryContains = "information"
-reportUnnecessaryIsInstance = "information"
-reportUnnecessaryTypeIgnoreComment = "information"
-reportUnusedClass = "warning"
-reportUnusedImport = "warning"
-reportUnusedFunction = "warning"
-reportUnusedVariable = "warning"
-reportUntypedBaseClass = "error"
-reportUntypedClassDecorator = "error"
-reportUntypedFunctionDecorator = "error"
-reportUntypedNamedTuple = "error"
-reportWildcardImportFromLibrary = "warning"
-strictDictionaryInference = true
-strictListInference = true
-strictSetInference = true
