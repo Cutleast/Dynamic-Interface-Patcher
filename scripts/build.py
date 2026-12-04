@@ -8,7 +8,7 @@ Run this script from the project's root folder to build the standalone executabl
 import logging
 import re
 from pathlib import Path
-from typing import override
+from typing import Optional, override
 
 from cutleast_core_lib.builder.backends.nuitka_backend import NuitkaBackend
 from cutleast_core_lib.builder.build_config import BuildConfig
@@ -25,6 +25,18 @@ class Backend(NuitkaBackend):
     VERSION_PATTERN: re.Pattern[str] = re.compile(
         r'(?<=APP_VERSION: str = ")[^"]+(?=")'
     )
+
+    @override
+    def get_additional_args(
+        self,
+        main_module: Path,
+        exe_stem: str,
+        icon_path: Optional[Path],
+        metadata: BuildMetadata,
+    ) -> list[str]:
+        # The native title bar loads parts of `winrt` (e.g. `winrt.windows.foundation`)
+        # in a way Nuitka does not follow, so the whole package is included.
+        return ["--include-package=winrt"]
 
     @override
     def preprocess_source(self, source_folder: Path, metadata: BuildMetadata) -> None:
