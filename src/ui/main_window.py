@@ -6,8 +6,9 @@ from typing import override
 
 from cutleast_core_lib.core.utilities.logger import Logger
 from cutleast_core_lib.ui.widgets.about_dialog import AboutDialog
-from PySide6.QtGui import QCloseEvent
-from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox
+from cutleast_core_lib.ui.widgets.extended_main_window import ExtendedMainWindow
+from PySide6.QtGui import QCloseEvent, QShowEvent
+from PySide6.QtWidgets import QApplication, QMessageBox
 
 from core.config.config import Config
 from core.config.patch_creator_config import PatchCreatorConfig
@@ -20,10 +21,18 @@ from .menubar import MenuBar
 from .statusbar import StatusBar
 
 
-class MainWindow(QMainWindow):
+class MainWindow(ExtendedMainWindow):
     """
-    Class for main patcher window.
+    Main window of the patcher; the menu bar sits in the native title bar.
     """
+
+    INITIAL_WIDTH: int = 1000
+    """Width of the window when it is first shown."""
+
+    INITIAL_CONTENT_HEIGHT: int = 600
+    """Height of the window below the title bar when it is first shown."""
+
+    __initial_size_applied: bool
 
     __menu_bar: MenuBar
     __main_widget: MainWidget
@@ -47,7 +56,7 @@ class MainWindow(QMainWindow):
 
         super().__init__()
 
-        self.resize(1000, 600)
+        self.__initial_size_applied = False
 
         self.__init_ui(logger, config, patch_creator_config, patcher, patch_creator)
 
@@ -89,6 +98,26 @@ class MainWindow(QMainWindow):
     def __init_status_bar(self) -> None:
         self.__status_bar = StatusBar()
         self.setStatusBar(self.__status_bar)
+
+    @override
+    def showEvent(self, event: QShowEvent) -> None:
+        """
+        Applies the initial window size when the window is first shown. The native
+        title bar creates the window with Qt's default size, which replaces any size
+        set before; it also lies inside the window, so its height is added.
+
+        Args:
+            event (QShowEvent): The show event.
+        """
+
+        if not self.__initial_size_applied:
+            self.__initial_size_applied = True
+            self.resize(
+                MainWindow.INITIAL_WIDTH,
+                MainWindow.INITIAL_CONTENT_HEIGHT + self.titleBar().height(),
+            )
+
+        super().showEvent(event)
 
     @override
     def closeEvent(self, event: QCloseEvent) -> None:

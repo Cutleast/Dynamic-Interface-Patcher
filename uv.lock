@@ -251,7 +251,7 @@ name = "dynamic-interface-patcher"
 version = "2.2.0b2"
 source = { virtual = "." }
 dependencies = [
-    { name = "cutleast-core-lib" },
+    { name = "cutleast-core-lib", extra = ["native-titlebar"] },
     { name = "sse-bsa" },
 ]
 
@@ -269,7 +269,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cutleast-core-lib", editable = "core-lib" },
+    { name = "cutleast-core-lib", extras = ["native-titlebar"], editable = "core-lib" },
     { name = "sse-bsa" },
 ]
 
