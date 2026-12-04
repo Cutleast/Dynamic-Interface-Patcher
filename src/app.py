@@ -57,6 +57,11 @@ class App(BaseApp, Singleton):
         # DIP writes its log next to the executable instead of into the data folder.
         self.log_path = get_current_path()
 
+        # TODO: Cutleast/cutleast-core-lib#14 - Remove once the WidgetStateManager
+        # creates the data folder itself; without it, saving the UI states on exit
+        # fails because nothing else creates the data folder.
+        self.data_path.mkdir(parents=True, exist_ok=True)
+
         super()._init()
 
     @override
